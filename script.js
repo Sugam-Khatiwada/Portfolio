@@ -275,8 +275,8 @@
           "My personal site — projects, info, and a simple way to connect.",
         media: {
           type: "image",
-          src: siteShot("https://sugamkhatiwada.com.np/"),
-          alt: "Personal website preview",
+          src: "https://i.ibb.co/yN9kLXh/ddjk36s-36e736ed-a3f5-4ead-bc5a-2055ad79d8a7.gif",
+          alt: "Personal website banner",
           label: "Website",
         },
         links: {
