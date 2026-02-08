@@ -955,9 +955,14 @@ input:focus-visible, textarea:focus-visible {
 
 .stackTable th,
 .stackTable td {
-  padding: 10px 12px;
+  padding: 8px 10px;
   text-align: left;
   border-bottom: 1px solid var(--border);
+}
+
+.stackTable th:first-child,
+.stackTable td:first-child {
+  width: 34%;
 }
 
 .stackTable thead th {
@@ -983,6 +988,11 @@ input:focus-visible, textarea:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.stackTable .pill {
+  padding: 7px 10px;
+  font-size: 12px;
 }
 
 .stackTable a.pill {

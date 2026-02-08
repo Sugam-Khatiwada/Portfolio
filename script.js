@@ -674,7 +674,7 @@
       input.setAttribute("aria-invalid", isInvalid ? "true" : "false");
     };
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const name = $("#name");
@@ -732,22 +732,41 @@
       let copied = false;
       try {
         if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(payload);
+          await navigator.clipboard.writeText(payload);
           copied = true;
         }
       } catch {
         copied = false;
       }
 
-      // GitHub Pages friendly: mailto (with clipboard as backup)
-      window.location.href = `mailto:${encodeURIComponent(CONTACT_EMAIL)}?subject=${subject}&body=${body}`;
+      const mailto = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
+      // GitHub Pages friendly: open the email app (anchor click tends to be more reliable than navigation assignment)
+      try {
+        const a = document.createElement("a");
+        a.href = mailto;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch {
+        try {
+          window.location.assign(mailto);
+        } catch {
+          // ignore
+        }
+      }
 
       if (status) {
         status.textContent = copied
-          ? "Opening your email client… (message copied as backup)"
-          : "Opening your email client…";
+          ? "Opening email… Message copied (backup)."
+          : "Opening email… If it doesn’t open, use the Email link.";
       }
-      form.reset();
+
+      // Clear automatically after submit
+      window.setTimeout(() => {
+        form.reset();
+      }, 900);
     });
   }
 
