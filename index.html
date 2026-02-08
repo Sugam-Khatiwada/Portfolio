@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sugam Khatiwada | Portfolio</title>
+    <meta name="description" content="Portfolio of Sugam Khatiwada — Full Stack Developer." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0B0F14" />
+
+    <meta property="og:title" content="Sugam Khatiwada | Portfolio" />
+    <meta property="og:description" content="Projects, skills, experience, and GitHub activity." />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <header class="header" data-elevated="false">
+      <div class="container nav">
+        <a class="brand" href="#home" aria-label="Home">
+          <span class="brandMark" aria-hidden="true"></span>
+          <span class="brandText">Sugam Khatiwada</span>
+        </a>
+
+        <nav class="navLinks" aria-label="Primary">
+          <a href="#about" data-nav>About</a>
+          <a href="#projects" data-nav>Projects</a>
+          <a href="#github" data-nav>GitHub</a>
+          <a href="#skills" data-nav>Skills</a>
+          <a href="#experience" data-nav>Experience</a>
+          <a href="#contact" data-nav>Contact</a>
+        </nav>
+
+        <div class="navRight">
+          <button class="iconBtn" type="button" id="themeToggle" aria-label="Toggle theme" aria-pressed="false">
+            <span class="icon" aria-hidden="true" data-icon="theme"></span>
+          </button>
+          <button class="iconBtn" type="button" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+            <span class="icon" aria-hidden="true" data-icon="menu"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobileNav" id="mobileNav" aria-hidden="true" data-open="false">
+        <div class="container mobileNavInner">
+          <a href="#about" data-nav>About</a>
+          <a href="#projects" data-nav>Projects</a>
+          <a href="#github" data-nav>GitHub</a>
+          <a href="#skills" data-nav>Skills</a>
+          <a href="#experience" data-nav>Experience</a>
+          <a href="#contact" data-nav>Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero" id="home" aria-label="Hero">
+        <div class="container heroGrid">
+          <div class="heroLeft">
+            <p class="eyebrow" data-reveal>
+              <span class="btnIcon" data-icon="spark" aria-hidden="true"></span>
+              Full Stack Developer
+            </p>
+            <h1 class="title" data-reveal>
+              Building premium web experiences
+              <span class="titleAccent">that feel fast.</span>
+            </h1>
+            <p class="subtitle" data-reveal>
+              I design and develop clean, modern interfaces with strong fundamentals — performance,
+              accessibility, and delightful micro-interactions.
+            </p>
+
+            <div class="cta" data-reveal>
+              <a class="btn primary" href="#projects">
+                <span>View Projects</span>
+                <span class="btnIcon" aria-hidden="true" data-icon="arrow"></span>
+              </a>
+              <a class="btn" href="#contact"><span>Contact</span></a>
+              <a class="btn ghost" href="https://github.com/Sugam-Khatiwada" target="_blank" rel="noreferrer">
+                <span class="btnIcon" aria-hidden="true" data-icon="github"></span>
+                <span>GitHub</span>
+              </a>
+            </div>
+
+            <div class="heroBadges" data-reveal>
+              <span class="chip"><span class="dot" aria-hidden="true"></span>Open Source</span>
+              <span class="chip"><span class="dot" aria-hidden="true"></span>UI Engineering</span>
+              <span class="chip"><span class="dot" aria-hidden="true"></span>APIs & Databases</span>
+            </div>
+          </div>
+
+          <div class="heroRight" data-reveal>
+            <div class="glassCard">
+              <div class="profileRow">
+                <img class="avatar" id="ghAvatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'><rect width='112' height='112' rx='20' fill='%23141826'/><text x='56' y='68' font-size='54' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,system-ui,Segoe UI,Roboto,Arial'>S</text></svg>" alt="Profile photo" />
+                <div>
+                  <div class="profileName" id="ghName">Sugam Khatiwada</div>
+                  <div class="profileMeta" id="ghHandle">@Sugam-Khatiwada</div>
+                </div>
+              </div>
+
+              <div class="miniGrid" aria-label="Quick stats">
+                <div class="miniStat">
+                  <div class="miniLabel">Followers</div>
+                  <div class="miniValue" id="ghFollowers">—</div>
+                </div>
+                <div class="miniStat">
+                  <div class="miniLabel">Repos</div>
+                  <div class="miniValue" id="ghRepos">—</div>
+                </div>
+                <div class="miniStat">
+                  <div class="miniLabel">Stars (top)</div>
+                  <div class="miniValue" id="ghStars">—</div>
+                </div>
+              </div>
+
+              <div class="stackCard" aria-label="Tech stack">
+                <div class="stackTitle">Tech Stack</div>
+                <table class="stackTable" aria-label="Tech stack table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Category</th>
+                      <th scope="col">Technologies</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Languages</strong></td>
+                      <td>
+                        <div class="stackPills">
+                          <a class="pill" href="https://docs.oracle.com/en/java/" target="_blank" rel="noreferrer">Java</a>
+                          <a class="pill" href="https://docs.python.org/3/" target="_blank" rel="noreferrer">Python</a>
+                          <a class="pill" href="https://developer.mozilla.org/docs/Web/JavaScript" target="_blank" rel="noreferrer">JavaScript</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Frontend</strong></td>
+                      <td>
+                        <div class="stackPills">
+                          <a class="pill" href="https://developer.mozilla.org/docs/Web/HTML" target="_blank" rel="noreferrer">HTML</a>
+                          <a class="pill" href="https://developer.mozilla.org/docs/Web/CSS" target="_blank" rel="noreferrer">CSS</a>
+                          <a class="pill" href="https://react.dev/" target="_blank" rel="noreferrer">React</a>
+                          <a class="pill" href="https://nextjs.org/docs" target="_blank" rel="noreferrer">Next.js</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Backend</strong></td>
+                      <td>
+                        <div class="stackPills">
+                          <a class="pill" href="https://nodejs.org/docs/latest/api/" target="_blank" rel="noreferrer">Node.js</a>
+                          <a class="pill" href="https://expressjs.com/" target="_blank" rel="noreferrer">Express</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Databases</strong></td>
+                      <td>
+                        <div class="stackPills">
+                          <a class="pill" href="https://dev.mysql.com/doc/" target="_blank" rel="noreferrer">MySQL</a>
+                          <a class="pill" href="https://www.mongodb.com/docs/" target="_blank" rel="noreferrer">MongoDB</a>
+                          <a class="pill" href="https://www.postgresql.org/docs/" target="_blank" rel="noreferrer">PostgreSQL</a>
+                          <a class="pill" href="https://docs.oracle.com/en/database/" target="_blank" rel="noreferrer">Oracle</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tools</strong></td>
+                      <td>
+                        <div class="stackPills">
+                          <a class="pill" href="https://git-scm.com/doc" target="_blank" rel="noreferrer">Git</a>
+                          <a class="pill" href="https://docs.docker.com/" target="_blank" rel="noreferrer">Docker</a>
+                          <a class="pill" href="https://docs.github.com/" target="_blank" rel="noreferrer">GitHub</a>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-label="About">
+        <div class="container">
+          <div class="sectionHead" data-reveal>
+            <h2>About</h2>
+          </div>
+
+          <div class="grid2">
+            <div class="card" data-reveal>
+              <h3 class="cardTitle">Hi — I’m Sugam.</h3>
+              <p>
+                I enjoy building modern, responsive web apps with clean UI and reliable logic. My focus is on
+                performance, accessibility, and strong developer fundamentals.
+              </p>
+              <ul class="list">
+                <li>Product-minded engineering</li>
+                <li>Clean components and scalable patterns</li>
+                <li>Fast pages and thoughtful UX</li>
+              </ul>
+            </div>
+
+            <div class="gridCards">
+              <article class="card highlight" data-reveal>
+                <h3>Pixel-perfect UI</h3>
+                <p>Modern layout, micro-interactions, and accessible structure.</p>
+              </article>
+              <article class="card highlight" data-reveal>
+                <h3>Backend-ready</h3>
+                <p>APIs, auth, databases — and pragmatic data modeling.</p>
+              </article>
+              <article class="card highlight" data-reveal>
+                <h3>Ship & iterate</h3>
+                <p>Deliver MVP quickly, then refine with feedback and metrics.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-label="Projects">
+        <div class="container">
+          <div class="sectionHead" data-reveal>
+            <h2>Projects</h2>
+          </div>
+
+          <div class="projectsGrid" id="projectsGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section" id="github" aria-label="GitHub">
+        <div class="container">
+          <div class="sectionHead" data-reveal>
+            <h2>GitHub Activity</h2>
+          </div>
+
+          <div class="card" data-reveal>
+            <div class="ghProfile">
+              <img class="avatar" id="ghAvatar2" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'><rect width='112' height='112' rx='20' fill='%23141826'/><text x='56' y='68' font-size='54' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,system-ui,Segoe UI,Roboto,Arial'>S</text></svg>" alt="Profile photo" />
+              <div>
+                <div class="ghName" id="ghName2">Sugam Khatiwada</div>
+                <div class="ghMeta" id="ghHandle2">@Sugam-Khatiwada</div>
+              </div>
+            </div>
+
+            <div class="statsRow" aria-label="GitHub stats">
+              <div class="stat"><div class="statLabel">Followers</div><div class="statValue" id="ghFollowers2">—</div></div>
+              <div class="stat"><div class="statLabel">Public Repos</div><div class="statValue" id="ghRepos2">—</div></div>
+              <div class="stat"><div class="statLabel">Stars (top)</div><div class="statValue" id="ghStars2">—</div></div>
+            </div>
+
+            <div class="contrib" id="contrib" aria-label="Contribution proxy grid"></div>
+          </div>
+
+          <div class="reposHead" data-reveal>
+            <h3>Top repositories</h3>
+            <div class="reposNote">Sorted by stars (public repos).</div>
+          </div>
+
+          <div class="reposGrid" id="ghReposGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-label="Skills">
+        <div class="container">
+          <div class="sectionHead" data-reveal>
+            <h2>Skills</h2>
+          </div>
+
+          <div class="skillsGrid">
+            <div class="card" data-reveal>
+              <h3>Frontend</h3>
+              <div class="skill" data-skill="92">
+                <div class="skillTop"><span>HTML/CSS</span><span class="pct">0%</span></div>
+                <div class="bar"><div class="fill"></div></div>
+              </div>
+              <div class="skill" data-skill="88">
+                <div class="skillTop"><span>JavaScript</span><span class="pct">0%</span></div>
+                <div class="bar"><div class="fill"></div></div>
+              </div>
+            </div>
+
+            <div class="card" data-reveal>
+              <h3>Backend</h3>
+              <div class="skill" data-skill="82">
+                <div class="skillTop"><span>APIs</span><span class="pct">0%</span></div>
+                <div class="bar"><div class="fill"></div></div>
+              </div>
+              <div class="skill" data-skill="78">
+                <div class="skillTop"><span>Databases</span><span class="pct">0%</span></div>
+                <div class="bar"><div class="fill"></div></div>
+              </div>
+            </div>
+
+            <div class="card" data-reveal>
+              <h3>Workflow</h3>
+              <div class="skill" data-skill="85">
+                <div class="skillTop"><span>Git & Collaboration</span><span class="pct">0%</span></div>
+                <div class="bar"><div class="fill"></div></div>
+              </div>
+              <div class="skill" data-skill="80">
+                <div class="skillTop"><span>Testing mindset</span><span class="pct">0%</span></div>
+                <div class="bar"><div class="fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-label="Experience">
+        <div class="container">
+          <div class="sectionHead" data-reveal>
+            <h2>Experience</h2>
+          </div>
+
+          <div class="timeline">
+            <div class="tItem" data-reveal>
+              <span class="tDot" aria-hidden="true"></span>
+              <div class="tCard">
+                <div class="tTop"><div class="tRole">Full Stack Developer</div><div class="tDate">2024 — Present</div></div>
+                <p class="muted">Building modern web apps and refining UX with performance in mind.</p>
+              </div>
+            </div>
+
+            <div class="tItem" data-reveal>
+              <span class="tDot" aria-hidden="true"></span>
+              <div class="tCard">
+                <div class="tTop"><div class="tRole">Projects & Learning</div><div class="tDate">2022 — 2024</div></div>
+                <p class="muted">Hands-on projects, open source contributions, and continuous learning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-label="Contact">
+        <div class="container">
+          <div class="sectionHead" data-reveal>
+            <h2>Contact</h2>
+          </div>
+
+          <div class="grid2">
+            <div class="card" data-reveal>
+              <h3>Send a message</h3>
+              <form class="form" id="contactForm" novalidate>
+                <label>
+                  <span>Name</span>
+                  <input id="name" name="name" autocomplete="name" required />
+                  <small class="error" id="nameError" aria-live="polite"></small>
+                </label>
+
+                <label>
+                  <span>Email</span>
+                  <input id="email" name="email" type="email" autocomplete="email" required />
+                  <small class="error" id="emailError" aria-live="polite"></small>
+                </label>
+
+                <label>
+                  <span>Message</span>
+                  <textarea id="message" name="message" rows="5" required></textarea>
+                  <small class="error" id="messageError" aria-live="polite"></small>
+                </label>
+
+                <button class="btn primary" type="submit">
+                  <span>Send</span>
+                  <span class="btnIcon" aria-hidden="true" data-icon="arrow"></span>
+                </button>
+                <p class="muted" id="contactStatus" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="card" data-reveal>
+              <h3>Links</h3>
+              <p class="muted">Find me online.</p>
+
+              <div class="linkGrid">
+                <a class="linkCard" href="https://github.com/Sugam-Khatiwada" target="_blank" rel="noreferrer">
+                  <span class="linkIcon" data-icon="github" aria-hidden="true"></span>
+                  GitHub
+                </a>
+                <a class="linkCard" href="mailto:sugamkhatiwada3@gmail.com">
+                  <span class="linkIcon" data-icon="mail" aria-hidden="true"></span>
+                  Email
+                </a>
+                <a class="linkCard" href="https://x.com/sugam_25" target="_blank" rel="noreferrer">
+                  <span class="linkIcon" data-icon="x" aria-hidden="true"></span>
+                  X
+                </a>
+                <a class="linkCard" href="https://www.instagram.com/sugam._.khatiwada/" target="_blank" rel="noreferrer">
+                  <span class="linkIcon" data-icon="ig" aria-hidden="true"></span>
+                  Instagram
+                </a>
+              </div>
+
+              <div class="linksMedia" aria-label="Profile banner">
+                <img
+                  src="https://i.ibb.co/yN9kLXh/ddjk36s-36e736ed-a3f5-4ead-bc5a-2055ad79d8a7.gif"
+                  alt="Profile banner"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" aria-label="Footer">
+      <div class="container footerRow">
+        <div class="footerLeft">
+          <span class="footerName">Sugam Khatiwada</span>
+          <span class="muted">© <span id="year"></span></span>
+        </div>
+        <div class="footerSocial" aria-label="Social links">
+          <a class="iconBtn" href="https://github.com/Sugam-Khatiwada" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <span class="icon" aria-hidden="true" data-icon="github"></span>
+          </a>
+          <a class="iconBtn" href="https://x.com/sugam_25" target="_blank" rel="noreferrer" aria-label="X">
+            <span class="icon" aria-hidden="true" data-icon="x"></span>
+          </a>
+          <a class="iconBtn" href="https://www.instagram.com/sugam._.khatiwada/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <span class="icon" aria-hidden="true" data-icon="ig"></span>
+          </a>
+          <a class="iconBtn" href="mailto:sugamkhatiwada3@gmail.com" aria-label="Email">
+            <span class="icon" aria-hidden="true" data-icon="mail"></span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="projectModal" aria-label="Project details">
+      <div class="modalInner">
+        <button class="iconBtn modalClose" id="modalClose" type="button" aria-label="Close dialog">
+          <span class="icon" aria-hidden="true" data-icon="close"></span>
+        </button>
+
+        <div class="modalBody">
+          <div class="modalMedia" id="modalMedia"></div>
+          <div class="modalContent">
+            <h2 id="modalTitle">Project</h2>
+            <p class="muted" id="modalDesc"></p>
+            <p class="muted"><strong>Tech:</strong> <span id="modalTech"></span></p>
+
+            <h3>Highlights</h3>
+            <ul class="list" id="modalHighlights"></ul>
+
+            <div class="modalActions">
+              <a class="btn primary" id="modalLive" href="#" target="_blank" rel="noreferrer">Live</a>
+              <a class="btn" id="modalCode" href="#" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
